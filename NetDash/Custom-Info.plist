@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>NetDash needs local network access to discover Raspberry Pis and other devices.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_ssh._tcp</string>
+		<string>_http._tcp</string>
+		<string>_smb._tcp</string>
+		<string>_vnc._tcp</string>
+		<string>_sftp-ssh._tcp</string>
+	</array>
+</dict>
+</plist>
