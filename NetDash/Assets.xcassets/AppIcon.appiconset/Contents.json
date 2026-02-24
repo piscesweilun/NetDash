@@ -1,6 +1,13 @@
 {
   "images" : [
     {
+      "filename" : "NetDash_1024x1024.jpg",
+      "idiom" : "mac",
+      "size" : "512x512",
+      "scale" : "2x"
+    },
+    {
+      "filename" : "NetDash_1024x1024.jpg",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"

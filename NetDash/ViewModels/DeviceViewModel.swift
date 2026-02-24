@@ -11,8 +11,6 @@ class DeviceViewModel: ObservableObject {
     
     init() {
         setupBindings()
-        // Optionally add an offline mock device just to show UI states initially
-        devices.append(caseOfflineDevice())
     }
     
     private func setupBindings() {
@@ -21,9 +19,7 @@ class DeviceViewModel: ObservableObject {
             .receive(on: RunLoop.main)
             .sink { [weak self] scannedDevices in
                 guard let self = self else { return }
-                // Keep the mock offline device and add scanned ones
-                let offlineMocks = self.devices.filter { !$0.status.isOnline }
-                self.devices = scannedDevices + offlineMocks
+                self.devices = scannedDevices
             }
             .store(in: &cancellables)
     }
@@ -47,16 +43,4 @@ class DeviceViewModel: ObservableObject {
         scanner.stopScan()
     }
     
-    private func caseOfflineDevice() -> Device {
-        var d = Device(
-            hostname: "Old-RaspberryPi",
-            ipAddress: "192.168.1.150",
-            macAddress: "B8:27:EB:11:22:33",
-            vendor: "Raspberry Pi Foundation",
-            status: .offline,
-            services: []
-        )
-        d.lastSeen = Date().addingTimeInterval(-86400 * 2) // 2 days ago
-        return d
-    }
 }
